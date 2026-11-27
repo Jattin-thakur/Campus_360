@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus360 | Student Assistance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">C</div><div><b>Campus360</b><small>STUDENT COMPANION</small></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav active" data-target="overview"><span>▦</span> Overview</button>
+    <button class="nav" data-target="navigation"><span>⌖</span> Campus navigation</button>
+    <button class="nav" data-target="helpdesk"><span>▤</span> Student helpdesk</button>
+    <button class="nav" data-target="directory"><span>♙</span> Directory</button>
+    <button class="nav" data-target="structure"><span>⌘</span> Campus structure</button>
+    <div class="sidebar-bottom"><div class="help-card"><div class="help-icon">✦</div><b>New to campus?</b><p>Find your way around and get help when you need it.</p><button onclick="showSection('navigation')">Explore campus →</button></div><div class="profile"><div class="avatar">ST</div><div><b>Student Portal</b><small>Welcome, student</small></div><span class="online"></span></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">THURSDAY, YOUR CAMPUS AT A GLANCE</div><h1 id="page-title">Good day, student <span>✦</span></h1></div><div class="top-actions"><span class="status"><i></i> Campus services online</span><div class="avatar">ST</div></div></header>
+    <section id="overview" class="section active">
+      <div class="welcome-banner"><div class="banner-copy"><span class="pill">YOUR FIRST 15 DAYS, MADE EASIER</span><h2>Find your place.<br><em>Feel at home.</em></h2><p>From your first classroom to the right student office, Campus360 helps you settle in with confidence.</p><button class="primary-btn" onclick="showSection('navigation')">Find a place <b>→</b></button></div><div class="banner-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="pin pin-a">⌖</div><div class="pin pin-b">▣</div><div class="pin pin-c">✦</div><div class="map-card"><div class="map-line"></div><div class="map-dot"></div><b>YOU ARE HERE</b><small>Campus map preview</small></div></div></div>
+      <div class="section-heading"><div><div class="eyebrow">QUICK ACCESS</div><h2>What do you need today?</h2></div><span class="muted">Your campus essentials</span></div>
+      <div class="quick-grid">
+        <button class="quick-card" onclick="showSection('navigation')"><div class="quick-icon purple">⌖</div><b>Find a classroom</b><span>Search rooms and buildings</span><i>↗</i></button>
+        <button class="quick-card" onclick="showSection('navigation')"><div class="quick-icon blue">➤</div><b>Get directions</b><span>Find the shortest campus route</span><i>↗</i></button>
+        <button class="quick-card" onclick="showSection('helpdesk')"><div class="quick-icon orange">✉</div><b>Raise a request</b><span>Get help with a campus issue</span><i>↗</i></button>
+        <button class="quick-card" onclick="showSection('directory')"><div class="quick-icon green">♙</div><b>Find a person</b><span>Look up faculty and support staff</span><i>↗</i></button>
+      </div>
+      <div class="lower-grid"><div class="panel"><div class="panel-head"><div><div class="eyebrow">CAMPUS GUIDE</div><h3>Popular destinations</h3></div><button class="text-btn" onclick="showSection('navigation')">View all →</button></div><div id="popular-list" class="popular-list"></div></div><div class="panel"><div class="panel-head"><div><div class="eyebrow">YOUR FOOTPRINT</div><h3>Recent activity</h3></div><button class="text-btn" onclick="loadActivity()">Refresh</button></div><div id="activity-list" class="activity-list"><p class="empty">Your recent actions will appear here.</p></div><button class="undo-btn" onclick="undoAction()">↶ Undo latest session action</button></div></div>
+    </section>
+    <section id="navigation" class="section">
+      <div class="eyebrow">CAMPUS EXPLORER</div><h2>Where would you like to go?</h2><p class="intro">Choose your starting point and destination. We'll calculate a short walking route across campus.</p>
+      <div class="nav-layout"><div class="panel route-panel"><div class="field"><label>STARTING POINT</label><select id="start"></select></div><div class="swap-row"><span>↓</span><small>YOUR JOURNEY</small></div><div class="field"><label>DESTINATION</label><select id="end"></select></div><button class="primary-btn full" onclick="findRoute()">Find shortest route <b>→</b></button><div id="route-result" class="route-result"><div class="route-placeholder">⌖<p>Your route will appear here.</p></div></div></div><div class="panel map-panel"><div class="panel-head"><div><div class="eyebrow">ILLUSTRATIVE CAMPUS MAP</div><h3>Campus locations</h3></div><span class="map-legend"><i></i> Locations · click two markers to set route</span></div><div class="campus-map interactive-campus-map" id="campus-map"><svg id="campus-map-svg" viewBox="0 0 760 500" role="img" aria-label="Interactive schematic campus map"><defs><pattern id="campus-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#e8eee9"/></pattern></defs><rect width="760" height="500" fill="url(#campus-grid)"/><path class="map-park" d="M30 35Q150 5 235 45L210 130Q110 160 35 115Z"/><path class="map-park" d="M545 330Q650 290 730 350L715 465Q610 480 550 420Z"/><g id="campus-map-edges"></g><g id="campus-map-nodes"></g><g class="map-decor"><text x="30" y="480">SCHEMATIC CAMPUS MAP · NOT TO SCALE</text><text x="710" y="30">N ↑</text></g></svg></div><div class="map-foot"><span>● Academic buildings</span><span>● Student facilities</span><span>● Support services</span></div></div></div>
+      <div class="panel room-panel"><div class="panel-head"><div><div class="eyebrow">QUICK SEARCH</div><h3>Find a room or facility</h3></div></div><div class="search-box"><span>⌕</span><input id="search-input" placeholder="Try “A-204”, “Library” or “Medical Centre”" oninput="searchPlaces()"></div><div id="search-results" class="search-results"><p class="empty">Start typing to search campus rooms and facilities.</p></div></div>
+    </section>
+    <section id="helpdesk" class="section">
+      <div class="eyebrow">WE'RE HERE TO HELP</div><h2>Student helpdesk</h2><p class="intro">Something not working? Tell us what happened. Urgent requests are moved ahead in the service queue.</p>
+      <div class="help-layout"><div class="panel form-panel"><div class="panel-head"><div><div class="eyebrow">NEW SUPPORT REQUEST</div><h3>How can we help?</h3></div><span class="form-symbol">✉</span></div><form id="complaint-form"><label>Your name</label><input name="name" required placeholder="Enter your name"><label>Issue category</label><select name="category"><option>Classroom / Timetable</option><option>Campus navigation</option><option>Wi-Fi / Technology</option><option>Student services</option><option>Facilities</option><option>General</option></select><label>Describe the issue</label><textarea name="message" required rows="4" placeholder="Tell us a little more about the problem..."></textarea><label>Priority</label><div class="priority-options"><label><input type="radio" name="priority" value="Normal" checked><span>Normal</span></label><label><input type="radio" name="priority" value="Urgent"><span>Urgent</span></label></div><button class="primary-btn full" type="submit">Submit request <b>→</b></button><div id="form-message" class="form-message"></div></form></div><div class="panel tickets-panel"><div class="panel-head"><div><div class="eyebrow">TRACKING</div><h3>Recent requests</h3></div><button class="text-btn" onclick="loadComplaints()">Refresh</button></div><div id="tickets-list"><p class="empty">No requests yet.</p></div><div class="queue-note"><b>How queue priority works</b><p>Urgent requests are handled before normal requests. Requests with the same priority follow first-in, first-out order.</p><button class="text-btn" onclick="nextTicket()">Process next request →</button><div id="queue-message"></div></div></div></div>
+    </section>
+    <section id="directory" class="section">
+      <div class="eyebrow">PEOPLE & SUPPORT</div><h2>Campus directory</h2><p class="intro">Find the right person and know where to reach them.</p><div id="directory-grid" class="directory-grid"></div>
+    </section>
+    <section id="structure" class="section">
+      <div class="eyebrow">HOW CAMPUS360 ORGANIZES INFORMATION</div><h2>Campus structure</h2><p class="intro">Explore a simple department hierarchy and an alphabetically sorted room index.</p><div class="structure-grid"><div class="panel"><div class="eyebrow">BINARY TREE CONCEPT</div><h3>University departments</h3><div id="department-tree" class="tree-view"></div><p class="hint">A hierarchical tree view illustrates parent-child relationships.</p></div><div class="panel"><div class="eyebrow">BINARY SEARCH TREE CONCEPT</div><h3>Room index (in-order)</h3><div id="room-index" class="room-index"></div><p class="hint">In-order traversal of a BST returns keys in sorted order.</p></div></div><div class="panel dsa-note"><b>DSA learning note</b><p>Campus360 uses a graph for routes, a stack for session history, a FIFO queue for regular helpdesk requests, a priority queue for urgent requests, a hash-based dictionary for quick directory lookup, a set for duplicate complaint detection, and tree structures for hierarchical/sorted data.</p></div>
+    </section>
+    <footer>Campus360 <span>Student life, made simpler.</span><small>Academic prototype · Sample campus data</small></footer>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
